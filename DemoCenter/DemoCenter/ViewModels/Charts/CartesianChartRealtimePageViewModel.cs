@@ -10,12 +10,12 @@ public partial class CartesianChartRealtimePageViewModel : ChartsPageViewModel
 {
     static readonly Color[] colors = new[]
     {
-        Color.FromArgb(255, 204, 55, 28),
-        Color.FromArgb(255, 255, 106, 0),
-        Color.FromArgb(255, 0, 148, 255),
-        Color.FromArgb(255, 119, 133, 255),
-        Color.FromArgb(255, 0, 127, 128),
-        Color.FromArgb(255, 91, 171, 171)
+        Color.FromArgb(255, 255, 90, 95),
+        Color.FromArgb(255, 255, 176, 32),
+        Color.FromArgb(255, 79, 195, 247),
+        Color.FromArgb(255, 179, 136, 255),
+        Color.FromArgb(255, 52, 211, 153),
+        Color.FromArgb(255, 244, 114, 182)
     };
     
     readonly DispatcherTimer timer = new(DispatcherPriority.Background);
