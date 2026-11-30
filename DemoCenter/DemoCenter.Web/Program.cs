@@ -10,10 +10,13 @@ using DemoCenter;
 internal partial class Program {
 
 	private static Task Main(string[] args)
-		=> BuildAvaloniaApp()
+	{
+		App.StartupQuery = args.FirstOrDefault(a => a.StartsWith("?", StringComparison.Ordinal));
+		return BuildAvaloniaApp()
 			.WithInterFont()
             .WithFluent()
             .StartBrowserAppAsync("out");
+	}
 
 	public static AppBuilder BuildAvaloniaApp()
 		=> AppBuilder.Configure<App>();

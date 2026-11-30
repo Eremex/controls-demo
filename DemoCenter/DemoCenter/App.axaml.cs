@@ -11,6 +11,7 @@ using Eremex.AvaloniaUI.Controls.Common;
 using Eremex.AvaloniaUI.Themes.DeltaDesign;
 using System.Globalization;
 using System.Reflection;
+using System.Web;
 
 namespace DemoCenter;
 
@@ -21,6 +22,12 @@ public class App : Application
     ResourceDictionary densityResources;
 
     public static bool IsWebApp { get; private set; }
+
+    /// <summary>
+    /// Query string passed by the web host (for example "?group=Samples&amp;page=Mortgage%20calculator").
+    /// Desktop builds leave it empty.
+    /// </summary>
+    public static string StartupQuery { get; set; }
     public static VersionInfo Version { get; }
     public static string[] EmbeddedResources => embeddedResources ??= Assembly.GetAssembly(typeof(App)).GetManifestResourceNames();
 
@@ -94,14 +101,69 @@ public class App : Application
         else if (ApplicationLifetime is ISingleViewApplicationLifetime singleViewPlatform)
         {
             IsWebApp = true;
-            singleViewPlatform.MainView = new MainView
+            var viewModel = new MainViewModel(RequestedThemeVariant);
+            var view = new MainView
             {
-                DataContext = new MainViewModel(RequestedThemeVariant)
+                DataContext = viewModel
             };
+            singleViewPlatform.MainView = view;
+
+            var startupPage = ResolveStartupPage(viewModel, StartupQuery);
+            if (startupPage != null)
+                view.SelectProductOnLoad(startupPage);
         }
         
         base.OnFrameworkInitializationCompleted();
     }
+
+    static PageInfo ResolveStartupPage(MainViewModel viewModel, string query)
+    {
+        if (string.IsNullOrWhiteSpace(query))
+            return null;
+
+        var values = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var pair in query.TrimStart('?').Split('&', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var parts = pair.Split('=', 2);
+            var key = HttpUtility.UrlDecode(parts[0]);
+            var value = parts.Length > 1 ? HttpUtility.UrlDecode(parts[1]) : string.Empty;
+            if (!string.IsNullOrEmpty(key))
+                values[key] = value;
+        }
+
+        values.TryGetValue("group", out var groupName);
+        values.TryGetValue("page", out var pageName);
+        if (string.IsNullOrEmpty(pageName) && values.TryGetValue("path", out var path))
+        {
+            var parts = path.Split('/', 2);
+            if (parts.Length == 2)
+            {
+                groupName = parts[0];
+                pageName = parts[1];
+            }
+        }
+
+        var groups = viewModel.Products.OfType<GroupInfo>().ToList();
+        if (!string.IsNullOrEmpty(groupName))
+            groups = groups.Where(g => Matches(g.Name, groupName) || Matches(g.Title, groupName)).ToList();
+
+        if (IsWebApp)
+            groups = groups.Where(g => g.ShowInWeb).ToList();
+
+        IEnumerable<(GroupInfo Group, PageInfo Page)> candidates = groups.SelectMany(
+            g => g.Pages.Select(p => (Group: g, Page: p)));
+
+        if (!string.IsNullOrEmpty(pageName))
+            candidates = candidates.Where(x => Matches(x.Page.Name, pageName) || Matches(x.Page.Title, pageName));
+
+        if (IsWebApp)
+            candidates = candidates.Where(x => x.Page.ShowInWeb);
+
+        return candidates.Select(x => x.Page).FirstOrDefault();
+    }
+
+    static bool Matches(string value, string pattern) =>
+        string.Equals(value?.Trim(), pattern?.Trim(), StringComparison.OrdinalIgnoreCase);
 
     void DeltaDesignTheme_PropertyChanged(object sender, AvaloniaPropertyChangedEventArgs e)
     {

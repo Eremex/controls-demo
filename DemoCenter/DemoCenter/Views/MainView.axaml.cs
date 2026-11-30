@@ -17,6 +17,7 @@ using Eremex.AvaloniaUI.Themes.DeltaDesign;
 using System.Collections;
 using System.ComponentModel;
 using System.Globalization;
+using Avalonia.Threading;
 
 namespace DemoCenter.Views;
 
@@ -144,6 +145,59 @@ public partial class MainView : UserControl
                 e.Handled = true;
             }
         }
+    }
+
+    ProductInfoBase pendingProduct;
+
+    /// <summary>
+    /// Selects the page before or after the view is loaded and reveals it in the tree.
+    /// Used by deep links: https://.../controls-demo/?group=Samples&amp;page=Mortgage%20calculator
+    /// </summary>
+    public void SelectProductOnLoad(ProductInfoBase product)
+    {
+        if (product == null)
+            return;
+
+        pendingProduct = product;
+        if (IsLoaded)
+            ApplyPendingProduct();
+        else
+            Loaded += OnLoadedApplyPendingProduct;
+    }
+
+    void OnLoadedApplyPendingProduct(object sender, RoutedEventArgs e)
+    {
+        Loaded -= OnLoadedApplyPendingProduct;
+        ApplyPendingProduct();
+    }
+
+    void ApplyPendingProduct()
+    {
+        if (pendingProduct == null || ViewModel == null)
+            return;
+
+        ViewModel.SelectProduct(pendingProduct);
+        var product = pendingProduct;
+        pendingProduct = null;
+
+        Dispatcher.UIThread.Post(() =>
+        {
+            var group = ViewModel.Products.OfType<GroupInfo>().FirstOrDefault(g => g.Pages.Contains(product));
+            if (group == null)
+                return;
+
+            var groupIndex = ViewModel.Products.IndexOf(group);
+            if (groupIndex < 0 || groupIndex >= pageSelector.Nodes.Count)
+                return;
+
+            pageSelector.CollapseAllNodes();
+            var groupNode = pageSelector.Nodes[groupIndex];
+            groupNode.IsExpanded = true;
+
+            var pageIndex = group.Pages.IndexOf((PageInfo)product);
+            if (pageIndex >= 0 && pageIndex < groupNode.Nodes.Count)
+                pageSelector.FocusedNode = groupNode.Nodes[pageIndex];
+        }, DispatcherPriority.Background);
     }
 
     private void OnPageSelectorFocusedNodeChanged(object sender, TreeListFocusedNodeChangedEventArgs e)
