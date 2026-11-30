@@ -295,4 +295,8 @@
 
   </Target>
     
+  <ItemGroup>
+    <InternalsVisibleTo Include="DemoCenter.Wasm.Tests" />
+  </ItemGroup>
+
 </Project>

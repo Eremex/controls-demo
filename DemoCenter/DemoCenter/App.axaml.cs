@@ -116,7 +116,7 @@ public class App : Application
         base.OnFrameworkInitializationCompleted();
     }
 
-    static PageInfo ResolveStartupPage(MainViewModel viewModel, string query)
+    internal static PageInfo ResolveStartupPage(MainViewModel viewModel, string query)
     {
         if (string.IsNullOrWhiteSpace(query))
             return null;
@@ -130,6 +130,9 @@ public class App : Application
             if (!string.IsNullOrEmpty(key))
                 values[key] = value;
         }
+
+        if (!values.ContainsKey("group") && !values.ContainsKey("page") && !values.ContainsKey("path"))
+            return null;
 
         values.TryGetValue("group", out var groupName);
         values.TryGetValue("page", out var pageName);
