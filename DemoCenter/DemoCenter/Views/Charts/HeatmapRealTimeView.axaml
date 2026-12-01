@@ -14,7 +14,7 @@
                             PointerMoved="DemoChart_OnPointerMoved"
                             PointerReleased="DemoChart_OnPointerReleased">
             <mxc:CartesianSeries SeriesName="Signal" DataAdapter="{Binding SignalAdapter}">
-                <mxc:CartesianLineSeriesView Color="#7FB2FF">
+                <mxc:CartesianLineSeriesView Color="#1976D2">
                     <mxc:CartesianLineSeriesView.LineStyle>
                         <mxc:LineStyle Thickness="2" />
                     </mxc:CartesianLineSeriesView.LineStyle>
@@ -50,7 +50,7 @@
                      PointerReleased="DemoControl_OnPointerReleased">
             <mxc:HeatmapRangeColorProvider>
                 <mxc:HeatmapRangeStop Value="-50" Color="#000026" />
-                <mxc:HeatmapRangeStop Value="-37.5" Color="#7FB2FF" />
+                <mxc:HeatmapRangeStop Value="-37.5" Color="#1976D2" />
                 <mxc:HeatmapRangeStop Value="-25" Color="#FFFFFF" />
                 <mxc:HeatmapRangeStop Value="-12.5" Color="#FFEE62" />
                 <mxc:HeatmapRangeStop Value="0" Color="#7A0100" />

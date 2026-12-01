@@ -10,7 +10,7 @@
     <Grid ColumnDefinitions="* 250">
         <mxc:CartesianChart Grid.Column="0" Classes="DemoChart" x:Name="DemoControl">
             <mxc:CartesianSeries DataAdapter="{Binding DataAdapter}">
-                <mxc:CartesianLollipopSeriesView Color="#FF5A6E"
+                <mxc:CartesianLollipopSeriesView Color="#E53935"
                                                  LineColor="#00787A"
                                                  MarkerSize="{Binding MarkerSize}"
                                                  LineOrientation="{Binding LineOrientation}"

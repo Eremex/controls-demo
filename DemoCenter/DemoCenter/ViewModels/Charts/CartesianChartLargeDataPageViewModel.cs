@@ -17,7 +17,7 @@ public partial class CartesianChartLargeDataPageViewModel : ChartsPageViewModel
 
     [ObservableProperty] ObservableCollection<SeriesViewModel> series = new()
     {
-        new SeriesViewModel { Color = Color.FromArgb(255, 255, 77, 109), DataAdapter = new FormulaDataAdapter(0, 1, ItemsCount, arg => Formula(arg, 0))},
-        new SeriesViewModel { Color = Color.FromArgb(255, 56, 225, 255), DataAdapter = new FormulaDataAdapter(0, 1, ItemsCount, arg => Formula(arg, 1))},
+        new SeriesViewModel { Color = Color.FromArgb(255, 229, 57, 53), DataAdapter = new FormulaDataAdapter(0, 1, ItemsCount, arg => Formula(arg, 0))},
+        new SeriesViewModel { Color = Color.FromArgb(255, 25, 118, 210), DataAdapter = new FormulaDataAdapter(0, 1, ItemsCount, arg => Formula(arg, 1))},
     };
 }

@@ -10,10 +10,10 @@
 
         <mxc:CartesianChart Grid.Row="1" Classes="DemoChart" x:Name="DemoControl">
             <mxc:CartesianSeries AxisYKey="Volume" DataAdapter="{Binding VolumeData}" SeriesName="Volume">
-                <mxc:CartesianSideBySideBarSeriesView Color="#B0B0C4D8" BorderThickness="0" BarWidth="1" />
+                <mxc:CartesianSideBySideBarSeriesView Color="#8D6E63" BorderThickness="0" BarWidth="1" />
             </mxc:CartesianSeries>
             <mxc:CartesianSeries AxisYKey="Price" DataAdapter="{Binding StockData}" SeriesName="Price">
-                <mxc:CartesianCandlestickSeriesView Color="#3DDC84" ReductionColor="#FF5A6E" />
+                <mxc:CartesianCandlestickSeriesView Color="#388E3C" ReductionColor="#E53935" />
             </mxc:CartesianSeries>
 
             <mxc:CartesianChart.AxesX>

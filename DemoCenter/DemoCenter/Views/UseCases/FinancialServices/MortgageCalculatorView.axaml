@@ -74,11 +74,11 @@
 				
 				<mxc:CartesianChart.Series>
 					<mxc:CartesianSeries DataAdapter="{Binding InterestSeriesDataAdapter}" SeriesName="Interest">
-						<mxc:CartesianStackedAreaSeriesView Color="#FFCA28" Transparency="0.35" MarkerSize="2" ShowMarkers="True" />
+						<mxc:CartesianStackedAreaSeriesView Color="#B8860B" Transparency="1.0" MarkerSize="2" ShowMarkers="True" />
 					</mxc:CartesianSeries>
 
 					<mxc:CartesianSeries DataAdapter="{Binding PrincipalSeriesDataAdapter}" SeriesName="Principal">
-						<mxc:CartesianStackedAreaSeriesView Color="#66BB6A" Transparency="0.35" MarkerSize="2" ShowMarkers="True" />
+						<mxc:CartesianStackedAreaSeriesView Color="#388E3C" Transparency="1.0" MarkerSize="2" ShowMarkers="True" />
 					</mxc:CartesianSeries>
 
 					<mxc:CartesianSeries DataAdapter="{Binding TotalMonthlyPaymentSeriesDataAdapter}" SeriesName="Payment Amount">
